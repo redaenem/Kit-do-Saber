@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  
+  --color-brand-primary: #FF6321;
+  --color-brand-secondary: #5A5A40;
+  --color-brand-accent: #00FF00;
+  --color-brand-purple: #8B5CF6;
+  
+  --radius-xl: 32px;
+}
+
+@layer base {
+  body {
+    @apply bg-[#f5f5f0] text-slate-900 font-sans;
+  }
+  
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+.pill-button {
+  @apply rounded-full px-8 py-4 font-bold transition-all hover:scale-105 active:scale-95;
+}
