@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   CheckCircle2, 
   XCircle, 
@@ -18,7 +18,8 @@ import {
   Zap,
   Target,
   Gift,
-  ChevronRight
+  ChevronRight,
+  ChevronDown
 } from 'lucide-react';
 
 // --- Components ---
@@ -78,6 +79,36 @@ const Button = ({ children, onClick, className = "", variant = "primary" }: { ch
     >
       {children}
     </button>
+  );
+};
+
+const FAQItem = ({ question, answer }: { question: string, answer: string }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <div className="border-b border-slate-200 last:border-0">
+      <button 
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full py-6 flex items-center justify-between text-left hover:text-brand-primary transition-colors group"
+      >
+        <span className="text-lg font-bold pr-8">{question}</span>
+        <ChevronDown className={`w-5 h-5 flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-brand-primary' : 'text-slate-400 group-hover:text-brand-primary'}`} />
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <p className="pb-6 text-slate-600 leading-relaxed">
+              {answer}
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 };
 
@@ -319,7 +350,11 @@ export default function App() {
               <div className="text-4xl font-bold text-slate-900">R$ 9,90</div>
             </div>
             
-            <Button variant="accent" className="w-full">
+            <Button 
+              variant="accent" 
+              className="w-full"
+              onClick={() => window.open('https://pay.kirvano.com/a796e41b-45d5-4142-8a1b-4eaea60ce5cb', '_blank')}
+            >
               QUERO O KIT AGORA
             </Button>
           </motion.div>
@@ -388,15 +423,34 @@ export default function App() {
         </div>
       </Section>
 
-      {/* Final CTA */}
-      <Section className="bg-brand-primary text-white text-center rounded-t-[60px]">
-        <h2 className="text-3xl md:text-5xl font-bold mb-6">Comece hoje a estimular o aprendizado do seu filho</h2>
-        <p className="text-xl opacity-90 mb-10 max-w-2xl mx-auto">
-          Não espere a dificuldade aumentar. Quanto antes a criança desenvolve o cérebro, mais fácil será aprender no futuro.
-        </p>
-        <Button variant="accent" onClick={scrollToOffers} className="mx-auto scale-110">
-          QUERO O KIT DO SABER <ChevronRight className="w-6 h-6" />
-        </Button>
+      {/* FAQ Section */}
+      <Section id="faq" className="bg-white">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Perguntas Frequentes</h2>
+          <p className="text-slate-600">Tire suas dúvidas sobre o Kit do Saber</p>
+        </div>
+        <div className="max-w-3xl mx-auto bg-slate-50 rounded-[40px] p-6 md:p-10 shadow-inner">
+          <FAQItem 
+            question="Como recebo o material?" 
+            answer="O Kit do Saber é um produto 100% digital. Assim que o pagamento for confirmado, você receberá um e-mail com o link para baixar e imprimir todas as atividades no conforto da sua casa." 
+          />
+          <FAQItem 
+            question="Preciso imprimir tudo de uma vez?" 
+            answer="Não! Você tem acesso vitalício ao material. Pode imprimir apenas as atividades que seu filho for realizar no dia, economizando papel e tinta." 
+          />
+          <FAQItem 
+            question="Para qual idade o kit é indicado?" 
+            answer="O material foi desenvolvido para crianças de 4 a 10 anos, com atividades que variam do nível básico ao avançado em lógica, matemática e leitura." 
+          />
+          <FAQItem 
+            question="O pagamento é único ou mensal?" 
+            answer="O pagamento é único. Você paga apenas uma vez e tem acesso ilimitado a todo o conteúdo do kit escolhido, sem taxas extras ou mensalidades." 
+          />
+          <FAQItem 
+            question="E se eu não gostar do material?" 
+            answer="Oferecemos uma garantia incondicional de 7 dias. Se por qualquer motivo você não ficar satisfeito, basta nos enviar um e-mail e devolveremos 100% do seu dinheiro." 
+          />
+        </div>
       </Section>
 
       {/* Footer / Anchor Bar */}
@@ -407,7 +461,10 @@ export default function App() {
             <p className="text-slate-400 text-sm">© 2026 Kit do Saber. Todos os direitos reservados. Material digital para impressão imediata.</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-end">
-            <button onClick={scrollToOffers} className="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-xl text-sm font-bold transition-colors">
+            <button 
+              onClick={() => window.open('https://pay.kirvano.com/a796e41b-45d5-4142-8a1b-4eaea60ce5cb', '_blank')} 
+              className="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-xl text-sm font-bold transition-colors"
+            >
               Comprar Essencial (R$ 9,90)
             </button>
             <button onClick={scrollToOffers} className="bg-brand-purple px-6 py-3 rounded-xl text-sm font-bold hover:brightness-110 transition-all">
